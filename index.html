@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Split Counter</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .wrap {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .pane {
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      user-select: none;
+      font-size: 120px;
+      font-weight: bold;
+    }
+    .pane + .pane {
+      border-left: 2px solid #ddd;
+    }
+    @media (max-width: 700px) {
+      .wrap {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+      .pane + .pane {
+        border-left: none;
+        border-top: 2px solid #ddd;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="left" class="pane">0</div>
+    <div id="right" class="pane">0</div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    let left = Number(params.get("l")) || 0;
+    let right = Number(params.get("r")) || 0;
+
+    const leftEl = document.getElementById("left");
+    const rightEl = document.getElementById("right");
+
+    function render() {
+      leftEl.textContent = left;
+      rightEl.textContent = right;
+      const p = new URLSearchParams({ l: left, r: right });
+      history.replaceState(null, "", "?" + p.toString());
+    }
+
+    leftEl.onclick = () => { left++; render(); };
+    rightEl.onclick = () => { right++; render(); };
+
+    render();
+  </script>
+</body>
+</html>
